@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow — Sample App</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">T</span><div><strong>TaskFlow</strong><small>Sample project · ReleaseOps integration target</small></div></div>
+    <span class="health" id="health">Checking API…</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">TEAM WORKSPACE</p>
+      <h1>Keep work moving.</h1>
+      <p class="muted">A lightweight task app with a real API and persistent database.</p>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><div><h2>Create a task</h2><p class="muted">Add work to your task list.</p></div></div>
+      <form id="task-form">
+        <label for="title">Task title</label>
+        <input id="title" name="title" placeholder="e.g. Prepare staging release" minlength="2" maxlength="120" required>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Optional details…" maxlength="500" rows="3"></textarea>
+        <button type="submit">Add task <span aria-hidden="true">→</span></button>
+        <p class="message" id="message" role="status"></p>
+      </form>
+    </section>
+    <section class="tasks-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR WORK</p><h2>Tasks</h2></div><span class="count" id="count">0 tasks</span></div>
+      <div id="tasks" class="task-list"><div class="empty">Loading tasks…</div></div>
+    </section>
+  </main>
+  <footer>TaskFlow sample application · Built to exercise release and incident workflows</footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
