@@ -7,23 +7,42 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
 
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
         run: |
-          pip install -r requirements.txt
-          pip install pytest httpx
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
-      - name: Run tests
-        run: pytest -q
+      - name: Verify project structure
+        run: |
+          test -f backend/__init__.py
+          test -f backend/main.py
+          test -f backend/database.py
+          test -f tests/test_api.py
+
+      - name: Verify backend imports
+        run: |
+          python -c "from backend.main import app; print('Backend import successful')"
+
+      - name: Run functional tests
+        run: |
+          python -m pytest -v -q
